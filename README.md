@@ -15,6 +15,41 @@ A premium multi-brand skincare storefront built with Next.js (App Router), TypeS
 | `npm test` | Vitest unit tests (pricing, catalogue, checkout validation, cart store) |
 | `npm run test:e2e` | Playwright end-to-end tests against `out/` (run `npx playwright install chromium` once first) |
 
+## Testing
+
+### Unit tests (Vitest)
+
+These cover pricing and coupons, catalogue filtering and search, checkout validation, and the cart store.
+
+```bash
+npm test          # run once
+npx vitest        # watch mode: re-runs as you edit
+```
+
+### End-to-end tests (Playwright)
+
+These test the built site in `out/`, so build first. Each test runs twice, at desktop and mobile size, and Playwright starts its own server on port 4173.
+
+```bash
+npx playwright install chromium   # once: downloads the test browser (~150 MB)
+npm run build                     # build the static site into out/
+npm run test:e2e                  # run the tests
+```
+
+Useful options:
+
+```bash
+npx playwright test --headed      # watch the browser while tests run
+npx playwright test --ui          # interactive test runner
+npx playwright show-report        # open the HTML report from the last run
+```
+
+### Type-check
+
+```bash
+npm run lint
+```
+
 ## Deploying to GitHub Pages
 
 1. Push to `main` on GitHub.
