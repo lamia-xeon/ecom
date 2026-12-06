@@ -6,6 +6,7 @@ import { Footer } from "@/components/layout/Footer";
 import { CartDrawer } from "@/components/cart/CartDrawer";
 import { SearchDialog } from "@/components/layout/SearchDialog";
 import { Toaster } from "@/components/layout/Toaster";
+import { ScrollToTop } from "@/components/layout/ScrollToTop";
 import { site } from "@/lib/site";
 
 const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", axes: ["SOFT", "WONK", "opsz"], display: "swap" });
@@ -35,6 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <CartDrawer />
         <SearchDialog />
         <Toaster />
+        <ScrollToTop />
       </body>
     </html>
   );

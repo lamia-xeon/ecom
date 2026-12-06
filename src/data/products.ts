@@ -1,6 +1,7 @@
 import type { Audience, ConcernSlug, Packaging, Product, ProductType, Review, SkinType } from "@/lib/types";
 import { brandMap } from "./brands";
 import { slugify } from "@/lib/format";
+import { stockImage } from "./images";
 
 // Demonstration catalogue. Names, prices, ratings and reviews are illustrative only.
 
@@ -15,6 +16,8 @@ type Row = {
   concerns: ConcernSlug[];
   skin?: SkinType[];
   color?: string;
+  /** Your own photo; overrides the stock image. */
+  image?: string;
   desc: string;
   ing: string[];
   ben: string[];
@@ -167,6 +170,7 @@ function build(row: Row, i: number): Product {
     audience,
     type: row.type,
     packaging: row.pack,
+    image: row.image ?? stockImage(row.pack, rows.slice(0, i).filter((r) => r.pack === row.pack).length),
     color: row.color ?? brand.color,
     price: variants[0].price,
     compareAt: variants[0].compareAt,

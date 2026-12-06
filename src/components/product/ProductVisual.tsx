@@ -2,6 +2,8 @@ import { useId } from "react";
 import type { Product } from "@/lib/types";
 import { brandMap } from "@/data/brands";
 import { cn } from "@/lib/format";
+import { site } from "@/lib/site";
+import { sizedImage } from "@/data/images";
 
 /**
  * Art-directed packaging illustration, drawn per product from its brand colours and packaging type.
@@ -21,6 +23,23 @@ export function ProductVisual({
 }) {
   const uid = useId().replace(/:/g, "");
   const brand = brandMap[product.brand];
+
+  // Photos fill a framed tile; the transparent cut-out compositions (backdrop={false}) keep the illustration.
+  if (product.image && backdrop) {
+    const src = product.image.startsWith("/") ? `${site.basePath}${product.image}` : product.image;
+    return (
+      <img
+        src={sizedImage(src, 800)}
+        srcSet={`${sizedImage(src, 400)} 400w, ${sizedImage(src, 800)} 800w, ${sizedImage(src, 1200)} 1200w`}
+        sizes="(min-width: 768px) 40vw, 90vw"
+        alt={`${product.name} by ${brand?.name}`}
+        loading="lazy"
+        decoding="async"
+        className={cn("h-full w-full object-cover", className)}
+        style={{ objectPosition: `${50 + angle * 22}% 50%` }}
+      />
+    );
+  }
   const body = product.color;
   const ink = brand?.ink ?? "#24231f";
   const dark = isDark(body);

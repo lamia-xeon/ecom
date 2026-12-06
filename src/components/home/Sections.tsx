@@ -8,12 +8,7 @@ import { ProductVisual } from "@/components/product/ProductVisual";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Newsletter } from "@/components/layout/Newsletter";
-
-const audienceHero: Record<string, string> = {
-  women: "sap-renewal-serum",
-  men: "cedar-smoke-shave-cream",
-  kids: "soft-leaf-baby-lotion",
-};
+import { croppedImage, homeImages } from "@/data/images";
 
 export function ShopByAudience() {
   return (
@@ -21,15 +16,19 @@ export function ShopByAudience() {
       <SectionHeading eyebrow="01 — Shop by audience" title={<>Care, made for <em className="text-forest">everyone</em> at home.</>} />
       <div className="grid gap-4 md:grid-cols-3 md:gap-5">
         {audiences.map((a, i) => {
-          const p = productMap[audienceHero[a.slug]];
           const count = products.filter((x) => x.audience.includes(a.slug)).length;
           return (
             <Reveal key={a.slug} delay={i * 0.1} className={i === 1 ? "md:mt-16" : ""}>
               <Link href={`/${a.slug}/`} className="group relative block aspect-[3/4] overflow-hidden rounded-[28px]" style={{ background: a.tone }}>
-                <span className="pointer-events-none absolute -top-6 -left-2 font-display text-[11rem] leading-none text-white/40 italic select-none md:text-[13rem]">{a.name[0]}</span>
-                <div className="absolute inset-x-[14%] top-[10%] bottom-[22%] transition-transform duration-[1200ms] ease-(--ease-lux) group-hover:-translate-y-3 group-hover:scale-[1.03]">
-                  <ProductVisual product={p} backdrop={false} />
-                </div>
+                <img
+                  src={croppedImage(homeImages.audience[a.slug], 720, 960)}
+                  srcSet={`${croppedImage(homeImages.audience[a.slug], 480, 640)} 480w, ${croppedImage(homeImages.audience[a.slug], 720, 960)} 720w, ${croppedImage(homeImages.audience[a.slug], 1080, 1440)} 1080w`}
+                  sizes="(min-width: 768px) 32vw, 92vw"
+                  alt=""
+                  loading="lazy"
+                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1200ms] ease-(--ease-lux) group-hover:scale-[1.04]"
+                />
+                <div className="absolute inset-x-0 bottom-0 h-[55%]" style={{ background: `linear-gradient(to top, ${a.tone} 18%, ${a.tone}cc 45%, transparent)` }} />
                 <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-6 md:p-7">
                   <div>
                     <p className="font-mono text-[10px] tracking-[0.2em] text-ink/60 uppercase">{count} products</p>

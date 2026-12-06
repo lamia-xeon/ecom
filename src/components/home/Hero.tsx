@@ -3,7 +3,7 @@ import Link from "next/link";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
 import { ArrowRight } from "lucide-react";
-import { Hero3D } from "@/components/three/Hero3D";
+import { croppedImage, homeImages } from "@/data/images";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -74,7 +74,21 @@ export function Hero() {
         </motion.div>
 
         <motion.div style={{ y }} className="relative h-[52svh] md:col-span-5 md:h-[80svh]">
-          <Hero3D />
+          <motion.div
+            initial={reduce ? false : { opacity: 0, scale: 1.04 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1.4, delay: 0.2, ease }}
+            className="absolute inset-x-[4%] top-[4%] bottom-0 overflow-hidden rounded-t-full shadow-[0_30px_80px_-40px_rgba(36,35,31,0.45)] md:inset-x-[6%]"
+          >
+            <img
+              src={croppedImage(homeImages.hero, 900, 1300)}
+              srcSet={`${croppedImage(homeImages.hero, 600, 867)} 600w, ${croppedImage(homeImages.hero, 900, 1300)} 900w, ${croppedImage(homeImages.hero, 1300, 1878)} 1300w`}
+              sizes="(min-width: 768px) 38vw, 92vw"
+              alt="Amber dropper bottle of serum among fresh green leaves"
+              fetchPriority="high"
+              className="h-full w-full object-cover"
+            />
+          </motion.div>
           <motion.div
             initial={reduce ? false : { opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}

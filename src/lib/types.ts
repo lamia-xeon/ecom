@@ -72,6 +72,8 @@ export interface Product {
   audience: Audience[];
   type: ProductType;
   packaging: Packaging;
+  /** Photo URL (absolute, or a path under public/ such as /products/x.webp). Falls back to the illustration when absent. */
+  image?: string;
   color: string;
   price: number;
   compareAt?: number;
