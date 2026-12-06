@@ -2,13 +2,12 @@ import Link from "next/link";
 import { ArrowUpRight, BadgeCheck, Leaf, RotateCcw, Truck } from "lucide-react";
 import { audiences, concerns } from "@/data/concerns";
 import { brands } from "@/data/brands";
-import { products, productMap } from "@/data/products";
+import { products } from "@/data/products";
 import { articles } from "@/data/journal";
-import { ProductVisual } from "@/components/product/ProductVisual";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Newsletter } from "@/components/layout/Newsletter";
-import { croppedImage, homeImages } from "@/data/images";
+import { articleImages, croppedImage, croppedSrcSet, homeImages } from "@/data/images";
 
 export function ShopByAudience() {
   return (
@@ -110,9 +109,9 @@ export function ShopByConcern() {
 }
 
 const collections = [
-  { title: "The Monsoon Edit", text: "Weightless hydration and matte SPF for humid days.", href: "/shop/?concern=oil-control&concern=hydration", slugs: ["tide-pool-gel-moisturizer", "gel-spf-50-shield", "polar-hydra-essence"], tone: "#2f4a3a", ink: "#f6f2ea" },
-  { title: "Five-Minute Grooming", text: "Wash, shave, moisturise. Done.", href: "/men/", slugs: ["iron-fern-face-wash", "cedar-smoke-shave-cream", "matte-daily-moisturizer"], tone: "#d9cdb8", ink: "#24231f" },
-  { title: "Little Skin Essentials", text: "Fragrance-free care, paediatrician reviewed.", href: "/kids/", slugs: ["little-cloud-baby-wash", "soft-leaf-baby-lotion", "nappy-rescue-balm"], tone: "#dfe4d6", ink: "#24231f" },
+  { title: "The Monsoon Edit", text: "Weightless hydration and matte SPF for humid days.", href: "/shop/?concern=oil-control&concern=hydration", slugs: ["tide-pool-gel-moisturizer", "gel-spf-50-shield", "polar-hydra-essence"], tone: "#2f4a3a", ink: "#f6f2ea", image: homeImages.collections.monsoon, flip: false },
+  { title: "Five-Minute Grooming", text: "Wash, shave, moisturise. Done.", href: "/men/", slugs: ["iron-fern-face-wash", "cedar-smoke-shave-cream", "matte-daily-moisturizer"], tone: "#d9cdb8", ink: "#24231f", image: homeImages.collections.grooming, flip: false },
+  { title: "Little Skin Essentials", text: "Fragrance-free care, paediatrician reviewed.", href: "/kids/", slugs: ["little-cloud-baby-wash", "soft-leaf-baby-lotion", "nappy-rescue-balm"], tone: "#dfe4d6", ink: "#24231f", image: homeImages.collections.littleSkin, flip: true },
 ];
 
 export function Collections() {
@@ -131,13 +130,15 @@ export function Collections() {
                   Shop collection <ArrowUpRight size={15} className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </span>
               </div>
-              <div className={`pointer-events-none absolute right-0 bottom-0 flex items-end ${i === 0 ? "h-[70%] w-[75%]" : "h-[85%] w-[55%]"}`}>
-                {c.slugs.map((s, k) => (
-                  <div key={s} className="-ml-[12%] h-full flex-1 transition-transform duration-700 ease-(--ease-lux) first:ml-0 group-hover:-translate-y-2" style={{ transitionDelay: `${k * 60}ms` }}>
-                    <ProductVisual product={productMap[s]} backdrop={false} />
-                  </div>
-                ))}
-              </div>
+              <img
+                src={croppedImage(c.image, i === 0 ? 1100 : 800, i === 0 ? 1000 : 520)}
+                srcSet={croppedSrcSet(c.image, i === 0 ? 1100 : 800, i === 0 ? 1000 : 520)}
+                sizes={i === 0 ? "(min-width: 1024px) 58vw, 92vw" : "(min-width: 1024px) 42vw, 92vw"}
+                alt=""
+                loading="lazy"
+                className={`absolute inset-0 h-full w-full object-cover transition-transform duration-[1200ms] ease-(--ease-lux) ${c.flip ? "-scale-x-100 group-hover:-scale-x-[1.04] group-hover:scale-y-[1.04]" : "group-hover:scale-[1.04]"}`}
+              />
+              <div className="absolute inset-0" style={{ background: `linear-gradient(105deg, ${c.tone} 22%, ${c.tone}d9 42%, ${c.tone}00 78%)` }} />
             </Link>
           </Reveal>
         ))}
@@ -155,11 +156,16 @@ export function Journal() {
           <Reveal key={a.slug} delay={i * 0.1}>
             <Link href={`/journal/${a.slug}/`} className="group block">
               <div className="relative aspect-[4/3] overflow-hidden rounded-[24px]" style={{ background: a.tone }}>
-                <span className="absolute top-5 left-5 rounded-full bg-ivory/80 px-3 py-1 font-mono text-[10px] tracking-widest uppercase">{a.category}</span>
-                <div className="absolute right-[8%] bottom-0 h-[78%] w-[42%] transition-transform duration-700 ease-(--ease-lux) group-hover:-translate-y-2">
-                  <ProductVisual product={productMap[a.related[0]]} backdrop={false} />
-                </div>
-                <span className="absolute bottom-4 left-5 font-display text-7xl text-white/60 italic">{String(i + 1).padStart(2, "0")}</span>
+                <img
+                  src={croppedImage(articleImages[a.slug], 720, 540)}
+                  srcSet={croppedSrcSet(articleImages[a.slug], 720, 540)}
+                  sizes="(min-width: 768px) 32vw, 92vw"
+                  alt=""
+                  loading="lazy"
+                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-(--ease-lux) group-hover:scale-[1.04]"
+                />
+                <span className="absolute top-5 left-5 rounded-full bg-ivory/80 px-3 py-1 font-mono text-[10px] tracking-widest uppercase backdrop-blur">{a.category}</span>
+                <span className="absolute bottom-4 left-5 font-display text-7xl text-white/85 italic drop-shadow-[0_2px_12px_rgba(0,0,0,0.35)]">{String(i + 1).padStart(2, "0")}</span>
               </div>
               <p className="mt-5 font-mono text-[10px] tracking-widest text-stone uppercase">
                 {a.readTime} read · {new Date(a.date).toLocaleDateString("en-GB", { month: "long", year: "numeric" })}

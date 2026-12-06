@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { productMap } from "@/data/products";
-import { ProductVisual } from "@/components/product/ProductVisual";
+import { ProductPhoto } from "@/components/product/ProductPhoto";
 import { Price } from "@/components/ui/Price";
 import { AddToCartButton } from "@/components/product/AddToCartButton";
 
@@ -75,8 +75,10 @@ export function Spotlight() {
           <div className="spot-ring absolute inset-[6%] rounded-full border border-ivory/15" />
           <div className="spot-ring absolute inset-[18%] rounded-full border border-dashed border-ivory/15" />
           <div className="spot-ring absolute inset-[14%] rounded-full bg-[radial-gradient(circle,rgba(228,194,125,0.28),transparent_65%)]" />
-          <div className="spot-visual absolute inset-[4%]">
-            <ProductVisual product={product} backdrop={false} angle={angle} />
+          <div className="spot-visual absolute inset-[11%] overflow-hidden rounded-full shadow-[0_40px_90px_-30px_rgba(0,0,0,0.6)] ring-1 ring-[#e4c27d]/30">
+            <div className="h-full w-full" style={{ transform: `scale(1.1) translateX(${angle * 3}%)` }}>
+              <ProductPhoto product={product} width={900} height={900} sizes="(min-width: 1024px) 34vw, 80vw" />
+            </div>
           </div>
         </div>
 

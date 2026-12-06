@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { articleImages, croppedImage, croppedSrcSet } from "@/data/images";
 import { notFound } from "next/navigation";
 import { articles } from "@/data/journal";
 import { productMap } from "@/data/products";
@@ -36,6 +37,18 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           </time>
         </div>
       </header>
+      {articleImages[a.slug] && (
+        <div className="container-lux -mt-10 max-w-5xl md:-mt-14">
+          <img
+            src={croppedImage(articleImages[a.slug], 1400, 700)}
+            srcSet={croppedSrcSet(articleImages[a.slug], 1400, 700)}
+            sizes="(min-width: 1024px) 1000px, 92vw"
+            alt=""
+            fetchPriority="high"
+            className="aspect-[2/1] w-full rounded-[28px] object-cover shadow-[0_30px_80px_-40px_rgba(36,35,31,0.45)]"
+          />
+        </div>
+      )}
       <div className="container-lux max-w-3xl py-16 md:py-24">
         {a.body.map((b, i) => (
           <div key={i} className="mb-10">

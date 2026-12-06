@@ -5,7 +5,7 @@ import { brands } from "@/data/brands";
 import { products } from "@/data/products";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Reveal } from "@/components/ui/Reveal";
-import { ProductVisual } from "@/components/product/ProductVisual";
+import { ProductPhoto } from "@/components/product/ProductPhoto";
 
 export const metadata: Metadata = {
   title: "Brand directory",
@@ -34,7 +34,7 @@ export default function BrandsPage() {
             return (
               <Reveal key={b.slug} delay={(i % 2) * 0.08}>
                 <Link id={b.slug} href={`/brands/${b.slug}/`} className="group relative flex min-h-[340px] scroll-mt-32 flex-col justify-between overflow-hidden rounded-[28px] p-8 md:p-10" style={{ background: b.color, color: b.ink }}>
-                  <div className="relative z-10 max-w-[60%]">
+                  <div className="relative z-10 sm:max-w-[54%]">
                     <p className="font-mono text-[10px] tracking-[0.22em] uppercase opacity-70">
                       {b.origin} · Est. {b.founded}
                     </p>
@@ -45,10 +45,14 @@ export default function BrandsPage() {
                   <div className="relative z-10 flex items-center gap-2 text-sm font-medium">
                     {list.length} products <ArrowUpRight size={15} className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </div>
-                  <div className="pointer-events-none absolute right-[-4%] bottom-0 flex h-[78%] w-[46%] items-end">
+                  <div className="pointer-events-none absolute top-1/2 right-[4%] z-0 hidden h-[58%] w-[27%] -translate-y-1/2 sm:block">
                     {list.slice(0, 2).map((p, k) => (
-                      <div key={p.slug} className="h-full flex-1 transition-transform duration-700 ease-(--ease-lux) group-hover:-translate-y-2" style={{ marginLeft: k ? "-25%" : 0, transitionDelay: `${k * 80}ms` }}>
-                        <ProductVisual product={p} backdrop={false} />
+                      <div
+                        key={p.slug}
+                        className="absolute inset-0 overflow-hidden rounded-2xl shadow-[0_24px_50px_-24px_rgba(0,0,0,0.5)] ring-4 ring-white/70 transition-transform duration-700 ease-(--ease-lux)"
+                        style={{ transform: k ? "translate(-24%, 8%) rotate(-7deg)" : "rotate(5deg)", zIndex: k ? 0 : 1, transitionDelay: `${k * 80}ms` }}
+                      >
+                        <ProductPhoto product={p} width={400} height={500} sizes="(min-width: 768px) 15vw, 30vw" />
                       </div>
                     ))}
                   </div>

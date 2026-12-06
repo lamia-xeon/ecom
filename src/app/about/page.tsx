@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Reveal } from "@/components/ui/Reveal";
-import { productMap } from "@/data/products";
-import { ProductVisual } from "@/components/product/ProductVisual";
+import { croppedImage, croppedSrcSet, homeImages } from "@/data/images";
 
 export const metadata: Metadata = { title: "About the atelier", description: "Why Sève exists, and how we choose every brand and formula we carry.", alternates: { canonical: "/about/" } };
 
@@ -22,13 +21,13 @@ export default function AboutPage() {
       </PageHeader>
       <section className="container-lux grid items-center gap-10 py-10 md:grid-cols-2">
         <div className="relative aspect-[4/5] overflow-hidden rounded-[32px] bg-sage-light">
-          <div className="absolute inset-[10%] flex items-end">
-            {["moss-barrier-cream", "sap-renewal-serum", "vetiver-body-lotion"].map((s, i) => (
-              <div key={s} className="h-full flex-1" style={{ marginLeft: i ? "-14%" : 0, transform: `translateY(${i === 1 ? -24 : 0}px)` }}>
-                <ProductVisual product={productMap[s]} backdrop={false} />
-              </div>
-            ))}
-          </div>
+          <img
+            src={croppedImage(homeImages.about, 900, 1125)}
+            srcSet={croppedSrcSet(homeImages.about, 900, 1125)}
+            sizes="(min-width: 768px) 45vw, 92vw"
+            alt="Shelves of skincare in a calm, minimal shop interior"
+            className="h-full w-full object-cover"
+          />
         </div>
         <div className="space-y-6 text-lg leading-relaxed text-ink/80 md:pl-10">
           <p className="font-display text-3xl leading-snug text-ink">“Sève” is French for sap: the life that rises through a plant. It&apos;s what we look for in every formula we carry.</p>

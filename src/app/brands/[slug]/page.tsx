@@ -4,7 +4,7 @@ import { brands, brandMap } from "@/data/brands";
 import { products } from "@/data/products";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { CatalogShell } from "@/components/shop/CatalogShell";
-import { ProductVisual } from "@/components/product/ProductVisual";
+import { ProductPhoto } from "@/components/product/ProductPhoto";
 import { sortProducts } from "@/lib/catalog";
 
 export const dynamicParams = false;
@@ -37,10 +37,14 @@ export default async function BrandPage({ params }: { params: Promise<{ slug: st
             <p className="mt-5 font-display text-2xl italic opacity-85">{b.tagline}</p>
             <p className="mt-5 max-w-lg opacity-75">{b.description}</p>
           </div>
-          <div className="relative hidden h-[360px] md:col-span-5 md:flex md:items-end md:justify-center">
+          <div className="relative hidden h-[380px] md:col-span-5 md:block">
             {list.slice(0, 3).map((p, i) => (
-              <div key={p.slug} className="h-full w-1/2" style={{ marginLeft: i ? "-18%" : 0, transform: `translateY(${i === 1 ? -18 : 0}px)` }}>
-                <ProductVisual product={p} backdrop={false} />
+              <div
+                key={p.slug}
+                className="absolute top-1/2 left-1/2 h-[78%] w-[46%] overflow-hidden rounded-3xl shadow-[0_30px_60px_-30px_rgba(0,0,0,0.55)] ring-4 ring-white/70"
+                style={{ transform: `translate(${-50 + (i - 1) * 52}%, -50%) rotate(${(i - 1) * 7}deg) translateY(${i === 1 ? -14 : 10}px)`, zIndex: i === 1 ? 2 : 1 }}
+              >
+                <ProductPhoto product={p} width={480} height={600} sizes="20vw" priority />
               </div>
             ))}
           </div>

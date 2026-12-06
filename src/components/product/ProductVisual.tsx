@@ -2,7 +2,6 @@ import { useId } from "react";
 import type { Product } from "@/lib/types";
 import { brandMap } from "@/data/brands";
 import { cn } from "@/lib/format";
-import { site } from "@/lib/site";
 import { sizedImage } from "@/data/images";
 
 /**
@@ -26,7 +25,7 @@ export function ProductVisual({
 
   // Photos fill a framed tile; the transparent cut-out compositions (backdrop={false}) keep the illustration.
   if (product.image && backdrop) {
-    const src = product.image.startsWith("/") ? `${site.basePath}${product.image}` : product.image;
+    const src = product.image;
     return (
       <img
         src={sizedImage(src, 800)}

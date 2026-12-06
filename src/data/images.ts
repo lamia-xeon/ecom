@@ -1,4 +1,5 @@
 import type { Packaging } from "@/lib/types";
+import { site } from "@/lib/site";
 
 /**
  * Free stock photography from Unsplash (https://unsplash.com/license), grouped by packaging type.
@@ -80,10 +81,9 @@ export function stockImage(packaging: Packaging, nth: number) {
   return `https://images.unsplash.com/photo-${pool[nth % pool.length]}`;
 }
 
-/** Unsplash serves resized, cropped variants via URL params (4:5, matching the product frames). */
+/** A 4:5 crop (matching the product frames) at the given width. */
 export function sizedImage(src: string, width: number) {
-  if (!src.startsWith("https://images.unsplash.com/")) return src;
-  return `${src}?w=${width}&h=${Math.round(width * 1.25)}&fit=crop&crop=entropy&auto=format&q=75`;
+  return croppedImage(src, width, Math.round(width * 1.25));
 }
 
 /** Editorial photography for the home page (Unsplash, free licence). */
@@ -94,9 +94,32 @@ export const homeImages = {
     men: "https://images.unsplash.com/photo-1775127741091-cb7c89cedc78",
     kids: "https://images.unsplash.com/photo-1630305130592-210da48f151e",
   },
+  collections: {
+    monsoon: "https://images.unsplash.com/photo-1423530990185-af7dde1155fb",
+    grooming: "https://images.unsplash.com/photo-1778909217268-99979b449160",
+    littleSkin: "https://images.unsplash.com/photo-1778276539528-1d1846658dd1",
+  },
+  about: "https://images.unsplash.com/photo-1754321159253-8c9bd02cfb4c",
 } as const;
 
-/** A crop of an Unsplash photo at an exact width × height. */
+/** Journal cover photography, by article slug. */
+export const articleImages: Record<string, string> = {
+  "humidity-routine": "https://images.unsplash.com/photo-1599847987657-881f11b92a75",
+  "reading-an-ingredient-list": "https://images.unsplash.com/photo-1748543668676-ea8241cb3886",
+  "little-skin": "https://images.unsplash.com/photo-1778276551433-75420636007d",
+};
+
+/**
+ * A photo URL at an exact width × height. Unsplash crops on its CDN via URL params;
+ * local files under public/ are returned as-is with the GitHub Pages base path prefixed.
+ */
 export function croppedImage(src: string, width: number, height: number) {
-  return `${src}?w=${width}&h=${height}&fit=crop&crop=entropy&auto=format&q=75`;
+  if (src.startsWith("/")) return `${site.basePath}${src}`;
+  if (!src.startsWith("https://images.unsplash.com/")) return src;
+  return `${src}?w=${width}&h=${height}&fit=crop&crop=faces,entropy&auto=format&q=75`;
+}
+
+/** srcSet for a crop at several widths, keeping the aspect ratio. */
+export function croppedSrcSet(src: string, width: number, height: number, widths = [0.5, 1, 1.5]) {
+  return widths.map((f) => `${croppedImage(src, Math.round(width * f), Math.round(height * f))} ${Math.round(width * f)}w`).join(", ");
 }
